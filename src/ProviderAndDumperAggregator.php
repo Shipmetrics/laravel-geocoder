@@ -287,7 +287,7 @@ class ProviderAndDumperAggregator
                     && in_array(LoggerAwareTrait::class, class_uses($chainProvider))
                     && app(Logger::class) !== null
                 ) {
-                    $chainProvider->setLogger(app(Logger::class));
+                    $chainProvider->setLogger(new ChainLogger(app(Logger::class)));
                 }
 
                 return $chainProvider;
